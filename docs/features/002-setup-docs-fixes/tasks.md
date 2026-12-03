@@ -16,7 +16,7 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] Code review — round 2/5 (no Blocking/Required in round 2)
 - [x] Wrap-up: agent notes addressed, .agents/ cleaned
 - [x] PR opened (#6)
-- [ ] S4 (requirement 7, added after PR) — implemented, reviewed, pushed to #6
+- [x] S4 (requirement 7, added after PR) — implemented, reviewed, pushed to #6
 
 ## Subtasks
 ### S1 vps-setup.md (sections 0, 4a, 5, 7) — files: docs/vps-setup.md · depends on: —
@@ -32,8 +32,8 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] review fixes (rounds 1–2)
 
 ### S4 shell-command rule — files: claude/CLAUDE.md · depends on: —
-- [ ] implemented, checked
-- [ ] review fixes (round n)
+- [x] implemented, checked
+- [x] review fixes (round 3)
 
 ## Notes
 - 2026-12-03: started.
@@ -46,3 +46,4 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - 2026-12-03: round 2 Suggestions applied (S1 one-liner prints 'not saved', 4a pitfalls as plain text; S2 compare all host key types; S3 grep -x >/dev/null). Wrap-up next.
 - 2026-12-03: wrap-up: no open agent notes; out-of-scope items in followups.md; reviews/triages deleted (plan.md, process.md kept). No test suite in repo; bash -n on all scripts passes. Opening PR.
 - 2026-12-03: PR #6 opened. User then approved requirement 7 (claude/CLAUDE.md rule on plain shell commands, after an approval prompt blocked this unattended run). Added to spec; S4 is a 2–3 line doc change, so no new plan round: one implementer, then one review round (correctness + design), push to #6, update PR body.
+- 2026-12-03: S4 review round 3 (correctness + design): 0 Blocking/Required. Triage-3 accepted 2 wording Suggestions (rule first; name &&/; chains, bash -c, heredocs; use Write/Edit), rejected 1 (split into sub-list: exceeds 3 lines). Applied, pushed to #6, PR body updated.

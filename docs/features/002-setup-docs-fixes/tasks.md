@@ -14,7 +14,7 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] Acceptance tests (test-first: no — grep/static checks from plan, not committed)
 - [x] Subtasks
 - [x] Code review — round 2/5 (no Blocking/Required in round 2)
-- [ ] Wrap-up: agent notes addressed, .agents/ cleaned
+- [x] Wrap-up: agent notes addressed, .agents/ cleaned
 - [ ] PR opened
 
 ## Subtasks
@@ -39,3 +39,4 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - 2026-12-03: round 1 fixes applied to S1–S3 (bash -n ok; locale.gen logic and secrets one-liner exercised on temp files). Starting review round 2.
 - 2026-12-03: review round 2: 0 Blocking/Required from all reviewers. Triage-2 accepted 4 low-risk Suggestions (S1, S2, S3), rejected 1 (env no-trailing-newline guard), 1 followup. Applying without a further review round; code review complete.
 - 2026-12-03: round 2 Suggestions applied (S1 one-liner prints 'not saved', 4a pitfalls as plain text; S2 compare all host key types; S3 grep -x >/dev/null). Wrap-up next.
+- 2026-12-03: wrap-up: no open agent notes; out-of-scope items in followups.md; reviews/triages deleted (plan.md, process.md kept). No test suite in repo; bash -n on all scripts passes. Opening PR.

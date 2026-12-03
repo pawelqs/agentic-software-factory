@@ -12,15 +12,22 @@ subagent output paths are set by agent definitions, not by coordinator prompts. 
 - PR: —
 
 ## Status
-- [ ] Plan — review round 0/5
-- [ ] Acceptance tests (test-first: tbd)
+- [x] Plan — review round 1/5 (0 Blocking, 0 Required, 3 Suggestions)
+- [x] Acceptance tests (test-first: no) — no test-writer at all; plan checks C1–C8 are the test suite
 - [ ] Subtasks
 - [ ] Code review — round 0/5
 - [ ] Wrap-up: agent notes addressed, .agents/ cleaned
 - [ ] PR opened
 
 ## Subtasks
-(from plan)
+### S1 Triage now/followup — files: claude/agents/triage.md · depends on: —
+- [ ] implemented, checks green
+- [ ] review fixes (round n)
+
+### S2 Coordinator rounds, stop rule, output paths — files: claude/agents/coordinator.md · depends on: —
+- [ ] implemented, checks green
+- [ ] review fixes (round n)
 
 ## Notes
-- 2026-12-03: started.
+- 2026-12-03: started. Plan round 1 written; planner proposes no test-writer (no test suite), grep checks C1–C8 instead.
+- 2026-12-03: Plan review 1 clean. Decisions on its Suggestions: (1) test-writer does not run at all (markdown-only, no suite); rerunning C1–C8 counts as the full test suite in step 8. (2) C2/C7 table commands mis-escape pipes; implementers run them as real shell pipelines. (3) C8's "+3 lines" limit is not in the spec; treat it as a guideline, not a pass/fail check.

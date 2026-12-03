@@ -20,18 +20,20 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 ## Subtasks
 ### S1 vps-setup.md (sections 0, 4a, 5, 7) — files: docs/vps-setup.md · depends on: —
 - [x] implemented, tests green
-- [ ] review fixes (round n)
+- [x] review fixes (round 1)
 
 ### S2 ellie-access.md — files: docs/design-decisions/ellie-access.md · depends on: —
 - [x] implemented, tests green
-- [ ] review fixes (round n)
+- [x] review fixes (round 1)
 
 ### S3 harden.sh locale — files: scripts/harden.sh · depends on: —
 - [x] implemented, tests green
-- [ ] review fixes (round n)
+- [x] review fixes (round 1)
 
 ## Notes
 - 2026-12-03: started.
 - 2026-12-03: plan round 1 written; test-first no (docs + harden.sh not runnable). New section 0 "OVH panel" added since none exists. Locale step goes inside step_base to keep step numbering.
 - 2026-12-03: plan review 1: no Blocking/Required, 4 Suggestions. Plan approved; implementers apply the suggestions (merged into main wording, runnable greps, no LOCALE constant, grep -x >/dev/null instead of grep -q).
 - 2026-12-03: S1–S3 implemented in parallel; grep checks and bash -n pass (shellcheck not installed). Starting code review round 1.
+- 2026-12-03: review round 1 triaged (.agents/.../triage-1.md): 1 Required accepted (S3 locale.gen append branch) + cheap Suggestions for S1, S2, S3; 1 rejected (shellcheck not run — nothing to change). Followup added: ssh-setup host-key fingerprint check (home-lab).
+- 2026-12-03: round 1 fixes applied to S1–S3 (bash -n ok; locale.gen logic and secrets one-liner exercised on temp files). Starting review round 2.

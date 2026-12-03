@@ -44,7 +44,7 @@ No `from=`: the RPi has no static public IP.
 - Pitfalls of the generated config (the script lives in home-lab; this repo only documents its output):
   - the `factory` entry needs `IdentityAgent <socket in the mounted dir>`: Herdr overrides `SSH_AUTH_SOCK` in its panes, so without it ssh does not find the agent;
   - the mounted config files must not be group-writable: ssh refuses them;
-  - the pinned `known_hosts` can only be generated while the VPS answers: run `ssh-setup` with the VPS up, and rerun it after a rebuild (new host key).
+  - the pinned `known_hosts` can only be generated while the VPS answers: run `ssh-setup` with the VPS up, and rerun it after a rebuild (new host key). Re-pinning is trust-on-first-use, so before deploying compare the new fingerprint with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, run on the VPS (KVM console or an existing admin session).
 
 ### VPS
 

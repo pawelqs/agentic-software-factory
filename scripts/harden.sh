@@ -38,9 +38,10 @@ preflight() {
     || die "/home/$ADMIN_USER/.ssh/authorized_keys is empty. Run 'ssh-copy-id ${ADMIN_USER}@<IP>' first, otherwise disabling passwords locks you out."
 }
 
-# Sets the hostname, upgrades the system and installs packages (incl. gh).
+# Sets the hostname, upgrades the system, installs packages (incl. gh) and
+# generates the en_US.UTF-8 locale.
 step_base() {
-  log "1/10 Hostname, upgrade, packages"
+  log "1/10 Hostname, upgrade, packages, locale"
   hostnamectl set-hostname "$HOSTNAME_NEW"
   if grep -q '^127\.0\.1\.1' /etc/hosts; then
     sed -i "s/^127\.0\.1\.1.*/127.0.1.1\t$HOSTNAME_NEW/" /etc/hosts
@@ -59,11 +60,14 @@ step_base() {
     ufw fail2ban python3-systemd nftables unattended-upgrades apparmor \
     git tmux build-essential ripgrep jq curl unzip ca-certificates locales
 
-  # Generate en_US.UTF-8 (locales package installed above) so SSH clients that
-  # forward LANG/LC_ALL do not hit "cannot change locale" warnings.
-  if ! locale -a | grep -x en_US.utf8 >/dev/null; then
+  # Generate en_US.UTF-8: SSH clients (macOS/aibox) forward LANG/LC_* via sshd
+  # AcceptEnv, and a missing locale causes "setlocale: cannot change locale"
+  # warnings and the cloud-init "invalid locale" banner on login.
+  if ! locale -a | grep -qx en_US.utf8; then
     sed -i 's/^# *\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
-    locale-gen en_US.UTF-8
+    grep -qx 'en_US.UTF-8 UTF-8' /etc/locale.gen || echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
+    locale-gen
+    locale -a | grep -qx en_US.utf8 || die "en_US.UTF-8 locale was not generated."
   fi
 
   # gh from the official GitHub apt repo

@@ -21,10 +21,12 @@ Approved in chat, 2026-12-03. Lessons from the first real setup of the factory V
    - Herdr overrides `SSH_AUTH_SOCK` in its panes, so the generated aibox ssh config needs `IdentityAgent <socket in the mounted dir>`; the mounted config files must not be group-writable (ssh refuses them) and the pinned `known_hosts` can only be generated while the VPS answers.
 5. `scripts/harden.sh`: logins from clients that forward `LC_*=en_US.UTF-8` (macOS, the aibox) print `setlocale` warnings and a cloud-init "invalid locale" banner. Generate the `en_US.UTF-8` locale (package `locales`, uncomment it in `/etc/locale.gen`, `locale-gen`), idempotently, in the existing style of the script. Do not install `locales-all`.
 6. Keep the existing style: short, checklists, no new sections unless needed.
+7. `claude/CLAUDE.md` (read by all factory agents): even in bypass-permissions mode Claude Code stops and asks a human to approve shell commands it cannot check, e.g. a `bash -c` script or heredoc that runs `rm`; this blocks unattended runs (it happened during this task). Add a short rule, 2–3 lines: prefer plain single commands; put multi-step shell or Python logic in a script file in the scratchpad and run that file; delete files with a separate plain `rm <path>`. (Added 2026-12-03, approved by the user.)
 
 ## Acceptance criteria
 - No remaining instruction in `docs/` says `claude agents` lists the agents (except history in `docs/features/001-agent-setup/`, which stays unchanged).
 - Each point of requirements 2–4 is findable in the named file.
+- `claude/CLAUDE.md` contains the requirement 7 rule in 2–3 lines.
 - `bash -n scripts/harden.sh` passes; `shellcheck scripts/harden.sh` reports nothing new if shellcheck is available.
 - The locale step is idempotent: a second run changes nothing (verified by reading the code; agents have no sudo on the VPS, so `harden.sh` is not run).
 

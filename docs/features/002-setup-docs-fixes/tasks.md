@@ -7,7 +7,7 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - Spec: spec.md · Followups: followups.md
 - Plan and reviews: .agents/002-setup-docs-fixes/ (not committed)
 - Acceptance tests commit: —
-- PR: —
+- PR: #6
 
 ## Status
 - [x] Plan — review round 1/5 (approved, suggestions only)
@@ -15,7 +15,8 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] Subtasks
 - [x] Code review — round 2/5 (no Blocking/Required in round 2)
 - [x] Wrap-up: agent notes addressed, .agents/ cleaned
-- [ ] PR opened
+- [x] PR opened (#6)
+- [ ] S4 (requirement 7, added after PR) — implemented, reviewed, pushed to #6
 
 ## Subtasks
 ### S1 vps-setup.md (sections 0, 4a, 5, 7) — files: docs/vps-setup.md · depends on: —
@@ -30,6 +31,10 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] implemented, tests green
 - [x] review fixes (rounds 1–2)
 
+### S4 shell-command rule — files: claude/CLAUDE.md · depends on: —
+- [ ] implemented, checked
+- [ ] review fixes (round n)
+
 ## Notes
 - 2026-12-03: started.
 - 2026-12-03: plan round 1 written; test-first no (docs + harden.sh not runnable). New section 0 "OVH panel" added since none exists. Locale step goes inside step_base to keep step numbering.
@@ -40,3 +45,4 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - 2026-12-03: review round 2: 0 Blocking/Required from all reviewers. Triage-2 accepted 4 low-risk Suggestions (S1, S2, S3), rejected 1 (env no-trailing-newline guard), 1 followup. Applying without a further review round; code review complete.
 - 2026-12-03: round 2 Suggestions applied (S1 one-liner prints 'not saved', 4a pitfalls as plain text; S2 compare all host key types; S3 grep -x >/dev/null). Wrap-up next.
 - 2026-12-03: wrap-up: no open agent notes; out-of-scope items in followups.md; reviews/triages deleted (plan.md, process.md kept). No test suite in repo; bash -n on all scripts passes. Opening PR.
+- 2026-12-03: PR #6 opened. User then approved requirement 7 (claude/CLAUDE.md rule on plain shell commands, after an approval prompt blocked this unattended run). Added to spec; S4 is a 2–3 line doc change, so no new plan round: one implementer, then one review round (correctness + design), push to #6, update PR body.

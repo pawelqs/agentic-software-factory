@@ -14,18 +14,18 @@ subagent output paths are set by agent definitions, not by coordinator prompts. 
 ## Status
 - [x] Plan — review round 1/5 (0 Blocking, 0 Required, 3 Suggestions)
 - [x] Acceptance tests (test-first: no) — no test-writer at all; plan checks C1–C8 are the test suite
-- [ ] Subtasks
-- [ ] Code review — round 0/5
+- [x] Subtasks
+- [ ] Code review — round 1/5
 - [ ] Wrap-up: agent notes addressed, .agents/ cleaned
 - [ ] PR opened
 
 ## Subtasks
 ### S1 Triage now/followup — files: claude/agents/triage.md · depends on: —
-- [ ] implemented, checks green
+- [x] implemented, checks green
 - [ ] review fixes (round n)
 
 ### S2 Coordinator rounds, stop rule, output paths — files: claude/agents/coordinator.md · depends on: —
-- [ ] implemented, checks green
+- [x] implemented, checks green
 - [ ] review fixes (round n)
 
 ## Notes

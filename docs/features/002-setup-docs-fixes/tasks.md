@@ -13,22 +13,22 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] Plan — review round 1/5 (approved, suggestions only)
 - [x] Acceptance tests (test-first: no — grep/static checks from plan, not committed)
 - [x] Subtasks
-- [ ] Code review — round 1/5
+- [x] Code review — round 2/5 (no Blocking/Required in round 2)
 - [ ] Wrap-up: agent notes addressed, .agents/ cleaned
 - [ ] PR opened
 
 ## Subtasks
 ### S1 vps-setup.md (sections 0, 4a, 5, 7) — files: docs/vps-setup.md · depends on: —
 - [x] implemented, tests green
-- [x] review fixes (round 1)
+- [x] review fixes (rounds 1–2)
 
 ### S2 ellie-access.md — files: docs/design-decisions/ellie-access.md · depends on: —
 - [x] implemented, tests green
-- [x] review fixes (round 1)
+- [x] review fixes (rounds 1–2)
 
 ### S3 harden.sh locale — files: scripts/harden.sh · depends on: —
 - [x] implemented, tests green
-- [x] review fixes (round 1)
+- [x] review fixes (rounds 1–2)
 
 ## Notes
 - 2026-12-03: started.
@@ -37,3 +37,5 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - 2026-12-03: S1–S3 implemented in parallel; grep checks and bash -n pass (shellcheck not installed). Starting code review round 1.
 - 2026-12-03: review round 1 triaged (.agents/.../triage-1.md): 1 Required accepted (S3 locale.gen append branch) + cheap Suggestions for S1, S2, S3; 1 rejected (shellcheck not run — nothing to change). Followup added: ssh-setup host-key fingerprint check (home-lab).
 - 2026-12-03: round 1 fixes applied to S1–S3 (bash -n ok; locale.gen logic and secrets one-liner exercised on temp files). Starting review round 2.
+- 2026-12-03: review round 2: 0 Blocking/Required from all reviewers. Triage-2 accepted 4 low-risk Suggestions (S1, S2, S3), rejected 1 (env no-trailing-newline guard), 1 followup. Applying without a further review round; code review complete.
+- 2026-12-03: round 2 Suggestions applied (S1 one-liner prints 'not saved', 4a pitfalls as plain text; S2 compare all host key types; S3 grep -x >/dev/null). Wrap-up next.

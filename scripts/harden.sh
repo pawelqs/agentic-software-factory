@@ -63,11 +63,11 @@ step_base() {
   # Generate en_US.UTF-8: SSH clients (macOS/aibox) forward LANG/LC_* via sshd
   # AcceptEnv, and a missing locale causes "setlocale: cannot change locale"
   # warnings and the cloud-init "invalid locale" banner on login.
-  if ! locale -a | grep -qx en_US.utf8; then
+  if ! locale -a | grep -x en_US.utf8 >/dev/null; then
     sed -i 's/^# *\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
     grep -qx 'en_US.UTF-8 UTF-8' /etc/locale.gen || echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
     locale-gen
-    locale -a | grep -qx en_US.utf8 || die "en_US.UTF-8 locale was not generated."
+    locale -a | grep -x en_US.utf8 >/dev/null || die "en_US.UTF-8 locale was not generated."
   fi
 
   # gh from the official GitHub apt repo

@@ -9,7 +9,7 @@ subagent output paths are set by agent definitions, not by coordinator prompts. 
 - Spec: spec.md · Followups: followups.md
 - Plan and reviews: .agents/003-review-process-fixes/ (not committed)
 - Acceptance tests commit: —
-- PR: —
+- PR: #7
 
 ## Status
 - [x] Plan — review round 1/5 (0 Blocking, 0 Required, 3 Suggestions)
@@ -17,7 +17,7 @@ subagent output paths are set by agent definitions, not by coordinator prompts. 
 - [x] Subtasks
 - [x] Code review — round 3/5 (round 3: 0 Blocking/Required, no fixes)
 - [x] Wrap-up: agent notes addressed, .agents/ cleaned
-- [ ] PR opened
+- [x] PR opened
 
 ## Subtasks
 ### S1 Triage now/followup — files: claude/agents/triage.md · depends on: —
@@ -35,3 +35,4 @@ subagent output paths are set by agent definitions, not by coordinator prompts. 
 - 2026-12-03: Review round 1: 0 Blocking/Required; triage accepted 3 `now` Suggestions (S1 x2, S2 x1), 1 followup (followups.md), 3 rejected. S1 fix changes agent behaviour (counts as code) → round 2 required.
 - 2026-12-03: Review round 2: correctness/security clean; triage accepted 1 Required (S2: step 6 must rely on triage's code-or-scripts flag). Round 3 required.
 - 2026-12-03: Review round 3: 0 Blocking/Required/now; 1 followup, 1 rejected → review done. Wrap-up: no agent notes or process.md; rejected findings saved to .agents/003-review-process-fixes/pr-rejected.md for the PR body (keep until PR opened), review files deleted. Test suite = plan checks C1–C8, all green in round-3 correctness review at HEAD (no changes since).
+- 2026-12-03: PR #7 opened (reviewer pawelqs). pr-rejected.md copied into the PR body and deleted.

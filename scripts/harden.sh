@@ -57,7 +57,14 @@ step_base() {
   # The agent user has no sudo, so system packages it needs are installed here.
   apt-get "${APT_OPTS[@]}" install \
     ufw fail2ban python3-systemd nftables unattended-upgrades apparmor \
-    git tmux build-essential ripgrep jq curl unzip ca-certificates
+    git tmux build-essential ripgrep jq curl unzip ca-certificates locales
+
+  # Generate en_US.UTF-8 (locales package installed above) so SSH clients that
+  # forward LANG/LC_ALL do not hit "cannot change locale" warnings.
+  if ! locale -a | grep -x en_US.utf8 >/dev/null; then
+    sed -i 's/^# *\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+    locale-gen en_US.UTF-8
+  fi
 
   # gh from the official GitHub apt repo
   install -d -m 755 /etc/apt/keyrings

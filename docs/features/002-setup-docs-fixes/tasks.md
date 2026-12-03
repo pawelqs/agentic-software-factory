@@ -12,25 +12,26 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 ## Status
 - [x] Plan — review round 1/5 (approved, suggestions only)
 - [x] Acceptance tests (test-first: no — grep/static checks from plan, not committed)
-- [ ] Subtasks
-- [ ] Code review — round 0/5
+- [x] Subtasks
+- [ ] Code review — round 1/5
 - [ ] Wrap-up: agent notes addressed, .agents/ cleaned
 - [ ] PR opened
 
 ## Subtasks
 ### S1 vps-setup.md (sections 0, 4a, 5, 7) — files: docs/vps-setup.md · depends on: —
-- [ ] implemented, tests green
+- [x] implemented, tests green
 - [ ] review fixes (round n)
 
 ### S2 ellie-access.md — files: docs/design-decisions/ellie-access.md · depends on: —
-- [ ] implemented, tests green
+- [x] implemented, tests green
 - [ ] review fixes (round n)
 
 ### S3 harden.sh locale — files: scripts/harden.sh · depends on: —
-- [ ] implemented, tests green
+- [x] implemented, tests green
 - [ ] review fixes (round n)
 
 ## Notes
 - 2026-12-03: started.
 - 2026-12-03: plan round 1 written; test-first no (docs + harden.sh not runnable). New section 0 "OVH panel" added since none exists. Locale step goes inside step_base to keep step numbering.
 - 2026-12-03: plan review 1: no Blocking/Required, 4 Suggestions. Plan approved; implementers apply the suggestions (merged into main wording, runnable greps, no LOCALE constant, grep -x >/dev/null instead of grep -q).
+- 2026-12-03: S1–S3 implemented in parallel; grep checks and bash -n pass (shellcheck not installed). Starting code review round 1.

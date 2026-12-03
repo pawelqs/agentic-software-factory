@@ -67,7 +67,7 @@ sudo -iu factory bash setup-agent.sh
 
 Ellie logs in as `factory` through an ssh-agent on the RPi host, without access to the private key: [ellie-access.md](design-decisions/ellie-access.md).
 
-aibox ssh config pitfalls (details in [ellie-access.md](design-decisions/ellie-access.md)): `IdentityAgent <socket in the mounted dir>` (Herdr overrides `SSH_AUTH_SOCK` in its panes); mounted config files must not be group-writable (ssh refuses them); the pinned `known_hosts` is generated only while the VPS answers.
+aibox ssh config pitfalls (details in [ellie-access.md](design-decisions/ellie-access.md)): `IdentityAgent /home/node/.ssh-agent/agent.sock` (the socket in the mounted dir; the dir is not listable, but the socket works; Herdr overrides `SSH_AUTH_SOCK` in its panes); mounted config files must not be group-writable (ssh refuses them); the pinned `known_hosts` is generated only while the VPS answers.
 
 - [ ] RPi (home-lab): `Host factory` in the host's `~/.ssh/config`, then `just aibox ssh-setup` (key, agent + socket proxy, ssh config for aibox) and `just aibox deploy`.
 - [ ] Public key committed as `keys/ellie-factory.pub` and merged into `main`, then on the VPS `git pull` and `sudo bash scripts/harden.sh` again.
@@ -75,18 +75,22 @@ aibox ssh config pitfalls (details in [ellie-access.md](design-decisions/ellie-a
 - [ ] Check as `debian`: `sudo ssh-keygen -lf /etc/ssh/authorized_keys/factory` shows a line with the comment `ellie` (not `ellie@rpi`: `harden.sh` replaces the comment).
 - [ ] In aibox: `ssh factory true` and `herdr machine add factory`.
 
-## 5. Secrets (on the VPS as `factory`)
+## 5. Secrets (factory env on the VPS)
 
 Both go to `~/.config/factory/env` (chmod 600, created by `setup-agent.sh`), which `~/.config/factory/shellrc` loads at the top of `.bashrc`.
 Format: one `KEY=value` per line, no quotes, no repeated `KEY=` (a pasted `GH_TOKEN=GH_TOKEN=ghp_…` gives `401 Bad credentials`).
 
-To set a secret without an editor, history or argv, run on the laptop (it refuses an empty value, `KEY=KEY=…` and `<code>#<state>`, and does not create `env` if it is missing; when it refuses it prints `not saved`):
+To set a secret without an editor, history or argv, run on the laptop (it only accepts a token with the right prefix, so it refuses an empty value, `KEY=KEY=…` and `<code>#<state>`; it does not create `env` if it is missing; when it refuses it prints `not saved`):
 
 ```bash
-read -rs T && [[ $T =~ ^[A-Za-z0-9_-]+$ ]] && printf 'CLAUDE_CODE_OAUTH_TOKEN=%s\n' "$T" | ssh factory 'f=~/.config/factory/env; sed -i "/^CLAUDE_CODE_OAUTH_TOKEN=/d" "$f" && cat >> "$f"' || echo 'not saved' >&2; unset T
+read -rs T && [[ $T == sk-ant-oat01-* && $T =~ ^[A-Za-z0-9_-]+$ ]] && printf '\nCLAUDE_CODE_OAUTH_TOKEN=%s\n' "$T" | ssh factory 'f=~/.config/factory/env; [ -f "$f" ] && sed -i "/^CLAUDE_CODE_OAUTH_TOKEN=/d" "$f" && cat >> "$f" && sed -i "/^$/d" "$f"' || echo 'not saved' >&2; unset T
 ```
 
-It replaces an existing `CLAUDE_CODE_OAUTH_TOKEN=` line; for `GH_TOKEN` change the name in both places.
+```bash
+read -rs T && [[ $T == ghp_* && $T =~ ^[A-Za-z0-9_-]+$ ]] && printf '\nGH_TOKEN=%s\n' "$T" | ssh factory 'f=~/.config/factory/env; [ -f "$f" ] && sed -i "/^GH_TOKEN=/d" "$f" && cat >> "$f" && sed -i "/^$/d" "$f"' || echo 'not saved' >&2; unset T
+```
+
+Each replaces an existing line with the same name. The leading newline in `printf` keeps the new line apart from a last line without a trailing newline; the final `sed` removes the empty lines.
 
 - [ ] **Claude:** on the laptop `claude setup-token` → `CLAUDE_CODE_OAUTH_TOKEN=...` in `env`.
       The token is the `sk-ant-oat01-…` that `claude setup-token` prints at the very end, after you paste the browser code back into the terminal. The browser code (`<code>#<state>`) is not a token: it gives `401 Invalid bearer token`.

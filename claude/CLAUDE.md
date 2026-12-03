@@ -9,4 +9,5 @@
 - Reply with a short status and file paths. Details go to files.
 - Only the coordinator edits `tasks.md` and commits. Commits follow Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`).
 - Out-of-scope findings (bugs, friction, ideas) go to `docs/features/<slug>/followups.md` (append); reviewers put them in their review as Suggestions.
-- Shell: prefer plain single commands (no `&&`/`;` chains, `bash -c` or heredocs; create or edit files with the Write/Edit tools); put multi-step shell or Python logic in a script file in the scratchpad and run that file; delete files with a separate plain `rm <path>`. Reason: even in bypass-permissions mode Claude Code asks a human to approve commands it cannot check, which blocks unattended runs.
+- Shell: use plain single commands (no `&&`/`;` chains, `bash -c`, heredocs or `$(...)`); create or edit files with the Write/Edit tools, delete with a separate `rm <path>`, put multi-step logic in a script under `.agents/<slug>/` or the session scratchpad and run that file, and for multi-line commit messages write the message to a file and use `git commit -F <file>`.
+  Reason: even in bypass-permissions mode Claude Code asks a human to approve commands it cannot check (including its default heredoc-in-`$(...)` commit pattern), which blocks unattended runs.

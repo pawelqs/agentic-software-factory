@@ -14,6 +14,7 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - [x] Acceptance tests (test-first: no — grep/static checks from plan, not committed)
 - [x] Subtasks
 - [x] Code review — round 2/5 (no Blocking/Required in round 2)
+- [ ] External review suggestions (round 4) — implemented, reviewed, pushed to #6
 - [x] Wrap-up: agent notes addressed, .agents/ cleaned
 - [x] PR opened (#6)
 - [x] S4 (requirement 7, added after PR) — implemented, reviewed, pushed to #6
@@ -47,3 +48,4 @@ Bring `docs/vps-setup.md`, `docs/design-decisions/ellie-access.md` and `scripts/
 - 2026-12-03: wrap-up: no open agent notes; out-of-scope items in followups.md; reviews/triages deleted (plan.md, process.md kept). No test suite in repo; bash -n on all scripts passes. Opening PR.
 - 2026-12-03: PR #6 opened. User then approved requirement 7 (claude/CLAUDE.md rule on plain shell commands, after an approval prompt blocked this unattended run). Added to spec; S4 is a 2–3 line doc change, so no new plan round: one implementer, then one review round (correctness + design), push to #6, update PR body.
 - 2026-12-03: S4 review round 3 (correctness + design): 0 Blocking/Required. Triage-3 accepted 2 wording Suggestions (rule first; name &&/; chains, bash -c, heredocs; use Write/Edit), rejected 1 (split into sub-list: exceeds 3 lines). Applied, pushed to #6, PR body updated.
+- 2026-12-03: external review of #6 (user's agent): 0 Blocking/Required. User approved 5 Suggestions for this PR: (1) one-liner validates prefix per key (sk-ant-oat01- for CLAUDE_CODE_OAUTH_TOKEN, ghp_ for GH_TOKEN); (2) CLAUDE.md shell rule also forbids $(...), multi-line commit messages via file + git commit -F, scripts go to .agents/<slug>/ or session scratchpad; (3) one-liner: printf with leading newline + sed deletes empty lines (no nested-quote tricks) so env without trailing newline is safe; (4) concrete socket path example IdentityAgent /home/node/.ssh-agent/agent.sock, mounted dir not listable but socket works (ellie-access.md + vps-setup.md 4a); (5) section 5 heading reworded, e.g. "Secrets (factory env on the VPS)". Round 4: implementers S1 (1,3,4,5), S2 (4), S4 (2) in parallel; then review round 4 (all three reviewers), triage, push, PR body.
